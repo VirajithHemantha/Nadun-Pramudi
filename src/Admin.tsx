@@ -23,7 +23,7 @@ ${generatedLink}
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ Suneth & Mihiri`;
+❤️ Akila & Maneesha`;
 
   const copyLink = async () => {
     if (!generatedLink) return;
@@ -40,19 +40,19 @@ With love,
   };
 
   return (
-    <div className="min-h-screen bg-[#FDF8F5] p-6 md:p-12 font-sans text-[#3E2723]">
-      <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-[#996515]/20">
-        <h1 className="text-4xl text-center font-playball text-[#996515] mb-2">Wedding Invitation</h1>
-        <h2 className="text-xl text-center font-cinzel text-[#3E2723] mb-10 tracking-widest font-bold">Link Generator</h2>
+    <div className="min-h-screen bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
+      <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-[#4A6A8A]/20">
+        <h1 className="text-4xl text-center font-playball text-[#4A6A8A] mb-2">Wedding Invitation</h1>
+        <h2 className="text-xl text-center font-cinzel text-[#2C3E50] mb-10 tracking-widest font-bold">Link Generator</h2>
         
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-[#5C3A21] uppercase tracking-wider">Prefix</label>
+              <label className="block text-sm font-bold text-[#3F5A75] uppercase tracking-wider">Prefix</label>
               <select 
                 value={prefix}
                 onChange={(e) => setPrefix(e.target.value)}
-                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#996515] bg-[#FDF8F5] text-[#333333] font-medium transition-colors"
+                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors"
               >
                 <option value="Mr.">Mr.</option>
                 <option value="Mrs.">Mrs.</option>
@@ -64,20 +64,20 @@ With love,
             </div>
             
             <div className="space-y-2 md:col-span-2">
-              <label className="block text-sm font-bold text-[#5C3A21] uppercase tracking-wider">Guest Name</label>
+              <label className="block text-sm font-bold text-[#3F5A75] uppercase tracking-wider">Guest Name</label>
               <input 
                 type="text"
                 placeholder="e.g. Sanjaya"
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#996515] bg-[#FDF8F5] text-[#333333] font-medium transition-colors"
+                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors"
               />
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#996515]/20">
-            <h3 className="text-sm font-bold text-[#5C3A21] uppercase tracking-wider mb-4">Generated Message Preview</h3>
-            <div className="bg-[#FDF8F5] p-6 rounded-2xl border border-[#C0C0C0] whitespace-pre-wrap font-sans text-sm md:text-base text-[#333333] leading-relaxed">
+          <div className="pt-6 border-t border-[#4A6A8A]/20">
+            <h3 className="text-sm font-bold text-[#3F5A75] uppercase tracking-wider mb-4">Generated Message Preview</h3>
+            <div className="bg-[#F3F6FA] p-6 rounded-2xl border border-[#C0C0C0] whitespace-pre-wrap font-sans text-sm md:text-base text-[#333333] leading-relaxed">
               {guestName.trim() ? messageTemplate : <span className="text-gray-400 italic">Enter a guest name to see the preview...</span>}
             </div>
           </div>
@@ -86,7 +86,7 @@ With love,
             <button 
               onClick={copyLink}
               disabled={!generatedLink}
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#996515] text-[#996515] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#996515] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#4A6A8A] text-[#4A6A8A] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#4A6A8A] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {copiedLink ? <Check className="w-5 h-5" /> : <LinkIcon className="w-5 h-5" />}
               {copiedLink ? 'Copied!' : 'Copy Link Only'}
@@ -94,7 +94,7 @@ With love,
             <button 
               onClick={copyMessage}
               disabled={!generatedLink}
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#996515] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#7a5111] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#4A6A8A] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#3A5570] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {copiedMsg ? <Check className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
               {copiedMsg ? 'Copied!' : 'Copy Full Message'}
