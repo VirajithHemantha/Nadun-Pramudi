@@ -184,6 +184,7 @@ function Countdown() {
 type Status = "idle" | "sending" | "success" | "error";
 
 export interface InsideProps {
+  guestName?: string;
   rsvpForm: { name: string; guests: string };
   setRsvpForm: React.Dispatch<React.SetStateAction<{ name: string; guests: string }>>;
   rsvpStatus: Status;
@@ -204,7 +205,7 @@ const calendarUrl =
   `&location=${encodeURIComponent(`${events[0].venue}, ${events[0].city}`)}`;
 
 export default function Inside(props: InsideProps) {
-  const { rsvpForm, setRsvpForm, rsvpStatus, setRsvpStatus, onRsvpSubmit, wishForm, setWishForm, wishStatus, setWishStatus, onWishSubmit } = props;
+  const { guestName, rsvpForm, setRsvpForm, rsvpStatus, setRsvpStatus, onRsvpSubmit, wishForm, setWishForm, wishStatus, setWishStatus, onWishSubmit } = props;
 
   return (
     <div className="font-sans text-[#1F3A5F]">
@@ -225,8 +226,18 @@ export default function Inside(props: InsideProps) {
             <span className="absolute left-5 top-[24%] bottom-[10%] w-px bg-gradient-to-b from-transparent via-[#C9A45C]/80 to-transparent" />
             <span className="absolute right-5 top-[18%] bottom-[14%] w-px bg-gradient-to-b from-transparent via-[#4F86C0] to-transparent" />
 
-            <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-[#2B5A8C] font-semibold">We invite you to celebrate</p>
-            <p className="font-playfair italic text-[#1F3A5F] mt-1">our wedding</p>
+            {guestName ? (
+              <>
+                <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-[#2B5A8C] font-semibold">We cordially invite</p>
+                <p className={`${SCRIPT} text-[2rem] md:text-4xl leading-[1.3] mt-1 break-words`}>{guestName}</p>
+                <p className="font-playfair italic text-[#1F3A5F] text-sm">to celebrate our special day with us</p>
+              </>
+            ) : (
+              <>
+                <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-[#2B5A8C] font-semibold">We invite you to celebrate</p>
+                <p className="font-playfair italic text-[#1F3A5F] mt-1">our wedding</p>
+              </>
+            )}
 
             <h1 className={`${NAMES} text-[3.4rem] md:text-7xl leading-[1.25] mt-5`}>{couple.first}</h1>
             <p className="font-names text-4xl text-[#C9A45C] leading-none">&</p>

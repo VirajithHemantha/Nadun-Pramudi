@@ -2,10 +2,13 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Inside, { FloatingPetals } from "./Inside";
 import { INVITATION } from "./invitation";
+import { readGuestDisplayName } from "./guest";
 import { Sparkles, MapPin, Calendar, Clock, Send, ChevronDown, Heart, ChevronRight, Lock, Leaf, HeartCrack, User, Pen, Volume2, Church, GlassWater } from "lucide-react";
 
 const backgroundMusic = "/Shane Filan - Beautiful In White (Official Video).mp3";
-const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwiv-SlaxoMXmHz7jhAJNmhST6eP0gnTPQKTC-Yqk_rfnlXK1tX3X6lLPZGZ7qm1cKj/exec";
+// Google Apps Script web app (see code.gs)
+const googleScriptUrl =
+  "https://script.google.com/macros/s/AKfycbwDt-KHh6eXuwO7OGUYi0jwSISaoLhtLxCmSIPsUuqdJqi8EvrFYF502okCKpRxAVjUJg/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 
@@ -29,10 +32,8 @@ export default function WeddingInvitation() {
   const audioRef = React.useRef<HTMLAudioElement>(null);
   const introVideoRef = React.useRef<HTMLVideoElement>(null);
 
-  const searchParams = new URLSearchParams(window.location.search);
-  const guestPrefix = searchParams.get('prefix');
-  const guestName = searchParams.get('name');
-  const hasGuestInfo = guestPrefix && guestName;
+  const guestDisplayName = readGuestDisplayName();
+  const hasGuestInfo = Boolean(guestDisplayName);
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
     if (!googleScriptUrl) {
@@ -41,11 +42,16 @@ export default function WeddingInvitation() {
 
     const response = await fetch(googleScriptUrl, {
       method: "POST",
-      body: new URLSearchParams(payload),
+      body: new URLSearchParams({ ...payload, invitedAs: guestDisplayName }),
     });
 
     if (!response.ok) {
       throw new Error("Request failed");
+    }
+
+    const result = await response.json().catch(() => null);
+    if (!result || result.ok !== true) {
+      throw new Error(result?.message || "Could not save");
     }
   };
 
@@ -64,7 +70,6 @@ export default function WeddingInvitation() {
         action: "rsvp",
         name: rsvpForm.name.trim(),
         guests: rsvpForm.guests,
-        dietaryNotes: "",
       });
       setRsvpStatus("success");
       setRsvpForm({ name: "", guests: "1" });
@@ -174,10 +179,9 @@ export default function WeddingInvitation() {
                       initial={{ opacity: 0, y: -20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 1, delay: 1 }}
-                      className="mb-8 flex flex-col items-center"
+                      className="mb-20 md:mb-28 flex flex-col items-center"
                     >
-                      <p className="font-script text-4xl md:text-5xl text-[#C9D8E6] drop-shadow-md mb-2">Dear {guestPrefix} {guestName}</p>
-                      <p className="font-cinzel text-xs md:text-sm text-white/80 tracking-[0.2em] uppercase mt-2 drop-shadow-sm">We cordially invite you to</p>
+                      <p className="font-script text-4xl md:text-5xl text-[#C9D8E6] drop-shadow-md mb-2">Dear {guestDisplayName}</p>
                     </motion.div>
                   )}
 
@@ -196,6 +200,7 @@ export default function WeddingInvitation() {
                       if (introVideoRef.current) {
                         introVideoRef.current.muted = false;
                         introVideoRef.current.currentTime = 0;
+                        introVideoRef.current.playbackRate = 0.75;
                         introVideoRef.current.play();
                       }
                     }}
@@ -254,6 +259,7 @@ export default function WeddingInvitation() {
             </motion.button>
 
             <Inside
+              guestName={guestDisplayName}
               rsvpForm={rsvpForm}
               setRsvpForm={setRsvpForm}
               rsvpStatus={rsvpStatus}

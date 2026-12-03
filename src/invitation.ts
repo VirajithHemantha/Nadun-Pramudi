@@ -4,8 +4,8 @@ export const INVITATION = {
     second: "Maneesha",
   },
   parents: {
-    first: "Muthumali Perera & Namal Dias",
-    second: "Manjula Peiris & Alex Rodrigo",
+    first: "Mrs. Muthumali Perera & Mr. Namal Dias",
+    second: "Mrs. Manjula Peiris & Mr. Alex Rodrigo",
   },
   date: {
     displayNumeric: "16 . 01 . 2027",

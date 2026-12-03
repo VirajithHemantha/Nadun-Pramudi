@@ -1,107 +1,189 @@
-import React, { useState } from 'react';
-import { Copy, Check, Link as LinkIcon, MessageSquare } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, Link as LinkIcon, MessageSquare, Wand2 } from 'lucide-react';
+import { INVITATION } from './invitation';
+import { PREFIXES, buildGuestLink, formatDisplayName } from './guest';
 
-export default function Admin() {
-  const [prefix, setPrefix] = useState('Mr.');
-  const [guestName, setGuestName] = useState('');
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [copiedMsg, setCopiedMsg] = useState(false);
+const { first: groomName, second: brideName } = INVITATION.couple;
 
-  const baseUrl = window.location.origin;
-  const generatedLink = guestName.trim()
-    ? `${baseUrl}/?prefix=${encodeURIComponent(prefix)}&name=${encodeURIComponent(guestName.trim())}`
-    : '';
-
-  const messageTemplate = `Dear ${prefix} ${guestName.trim()} ❤️
+function buildMessage(displayName: string, link: string) {
+  return `Dear ${displayName} ❤️
 
 With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
 
 Please view our wedding invitation and all the event details through the link below 🌐:
 
-${generatedLink}
+${link}
 
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ Akila & Maneesha`;
+❤️ ${groomName} & ${brideName}`;
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Fallback for browsers/contexts without the async clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+export default function Admin() {
+  const [prefix, setPrefix] = useState<string>('Mr.');
+  const [guestName, setGuestName] = useState('');
+  const [generated, setGenerated] = useState<{ displayName: string; link: string; message: string } | null>(null);
+  const [toast, setToast] = useState('');
+  const [error, setError] = useState('');
+
+  const liveDisplayName = formatDisplayName(prefix, guestName);
+
+  // Any change to the inputs makes the last generated link stale.
+  useEffect(() => {
+    setGenerated(null);
+  }, [prefix, guestName]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(''), 2000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const generate = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!liveDisplayName) {
+      setError('Please enter a guest name.');
+      return;
+    }
+    setError('');
+    const link = buildGuestLink(window.location.origin, liveDisplayName);
+    setGenerated({ displayName: liveDisplayName, link, message: buildMessage(liveDisplayName, link) });
+  };
 
   const copyLink = async () => {
-    if (!generatedLink) return;
-    await navigator.clipboard.writeText(generatedLink);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+    if (!generated) return;
+    await copyText(generated.link);
+    setToast('Link copied!');
   };
 
   const copyMessage = async () => {
-    if (!generatedLink) return;
-    await navigator.clipboard.writeText(messageTemplate);
-    setCopiedMsg(true);
-    setTimeout(() => setCopiedMsg(false), 2000);
+    if (!generated) return;
+    await copyText(generated.message);
+    setToast('Message copied!');
   };
 
+  const fieldClass =
+    'w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors';
+  const labelClass = 'block text-sm font-bold text-[#3F5A75] uppercase tracking-wider';
+
   return (
-    <div className="min-h-screen bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
+    <div className="h-[100dvh] overflow-y-auto bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
       <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-[#4A6A8A]/20">
         <h1 className="text-4xl text-center font-playball text-[#4A6A8A] mb-2">Wedding Invitation</h1>
         <h2 className="text-xl text-center font-cinzel text-[#2C3E50] mb-10 tracking-widest font-bold">Link Generator</h2>
-        
-        <div className="space-y-8">
+
+        <form onSubmit={generate} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-[#3F5A75] uppercase tracking-wider">Prefix</label>
-              <select 
-                value={prefix}
-                onChange={(e) => setPrefix(e.target.value)}
-                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors"
-              >
-                <option value="Mr.">Mr.</option>
-                <option value="Mrs.">Mrs.</option>
-                <option value="Miss">Miss</option>
-                <option value="Mr. & Mrs.">Mr. & Mrs.</option>
-                <option value="Family">Family</option>
-                <option value="Dear">Dear</option>
+              <label htmlFor="prefix" className={labelClass}>Select Prefix</label>
+              <select id="prefix" value={prefix} onChange={(e) => setPrefix(e.target.value)} className={fieldClass}>
+                {PREFIXES.map((p) => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
               </select>
             </div>
-            
+
             <div className="space-y-2 md:col-span-2">
-              <label className="block text-sm font-bold text-[#3F5A75] uppercase tracking-wider">Guest Name</label>
-              <input 
+              <label htmlFor="guestName" className={labelClass}>Guest Name</label>
+              <input
+                id="guestName"
                 type="text"
                 placeholder="e.g. Sanjaya"
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                className="w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors"
+                className={fieldClass}
               />
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#4A6A8A]/20">
-            <h3 className="text-sm font-bold text-[#3F5A75] uppercase tracking-wider mb-4">Generated Message Preview</h3>
-            <div className="bg-[#F3F6FA] p-6 rounded-2xl border border-[#C0C0C0] whitespace-pre-wrap font-sans text-sm md:text-base text-[#333333] leading-relaxed">
-              {guestName.trim() ? messageTemplate : <span className="text-gray-400 italic">Enter a guest name to see the preview...</span>}
-            </div>
+          <div className="text-sm text-[#3F5A75]">
+            Greeting:{' '}
+            {liveDisplayName ? (
+              <span className="font-semibold text-[#2C3E50]">Dear {liveDisplayName} ❤️</span>
+            ) : (
+              <span className="italic text-gray-400">enter a guest name</span>
+            )}
           </div>
+          {error && <p className="text-sm text-red-600">{error}</p>}
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
-            <button 
-              onClick={copyLink}
-              disabled={!generatedLink}
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#4A6A8A] text-[#4A6A8A] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#4A6A8A] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          <div className="flex flex-col sm:flex-row gap-4 justify-end">
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#2C3E50] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#1F2D3A] transition-all shadow-lg"
             >
-              {copiedLink ? <Check className="w-5 h-5" /> : <LinkIcon className="w-5 h-5" />}
-              {copiedLink ? 'Copied!' : 'Copy Link Only'}
+              <Wand2 className="w-5 h-5" />
+              Generate Link
             </button>
-            <button 
+            <button
+              type="button"
+              onClick={copyLink}
+              disabled={!generated}
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#4A6A8A] text-[#4A6A8A] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#4A6A8A] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#4A6A8A]"
+            >
+              <LinkIcon className="w-5 h-5" />
+              Copy Link Only
+            </button>
+            <button
+              type="button"
               onClick={copyMessage}
-              disabled={!generatedLink}
+              disabled={!generated}
               className="flex items-center justify-center gap-2 px-6 py-4 bg-[#4A6A8A] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#3A5570] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {copiedMsg ? <Check className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
-              {copiedMsg ? 'Copied!' : 'Copy Full Message'}
+              <MessageSquare className="w-5 h-5" />
+              Copy Full Message
             </button>
           </div>
-        </div>
+        </form>
+
+        {generated && (
+          <div className="mt-10 pt-8 border-t border-[#4A6A8A]/20 space-y-6">
+            <div>
+              <h3 className={`${labelClass} mb-3`}>Generated Link</h3>
+              <a
+                href={generated.link}
+                target="_blank"
+                rel="noreferrer"
+                className="block break-all bg-[#F3F6FA] p-4 rounded-xl border border-[#C0C0C0] text-[#4A6A8A] font-medium hover:underline"
+              >
+                {generated.link}
+              </a>
+            </div>
+            <div>
+              <h3 className={`${labelClass} mb-3`}>Message Preview</h3>
+              <div className="bg-[#F3F6FA] p-6 rounded-2xl border border-[#C0C0C0] whitespace-pre-wrap break-words text-sm md:text-base text-[#333333] leading-relaxed">
+                {generated.message}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-5 py-3 rounded-full bg-[#2C3E50] text-white text-sm font-semibold shadow-xl"
+        >
+          <Check className="w-4 h-4" />
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
