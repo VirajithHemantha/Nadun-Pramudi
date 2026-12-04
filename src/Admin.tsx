@@ -84,7 +84,7 @@ export default function Admin() {
   const labelClass = 'block text-sm font-bold text-[#3F5A75] uppercase tracking-wider';
 
   return (
-    <div className="h-[100dvh] overflow-y-auto bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
+    <div className="min-h-[100dvh] bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
       <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-[#4A6A8A]/20">
         <h1 className="text-4xl text-center font-playball text-[#4A6A8A] mb-2">Wedding Invitation</h1>
         <h2 className="text-xl text-center font-cinzel text-[#2C3E50] mb-10 tracking-widest font-bold">Link Generator</h2>

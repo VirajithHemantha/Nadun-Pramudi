@@ -5,9 +5,11 @@ import Admin from './Admin';
 import './index.css';
 
 const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+const isAdmin = path === '/admin';
+if (isAdmin) document.documentElement.classList.add('page-scroll');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {path === '/admin' ? <Admin /> : <App />}
+    {isAdmin ? <Admin /> : <App />}
   </StrictMode>,
 );

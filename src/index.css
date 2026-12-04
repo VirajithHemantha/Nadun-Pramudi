@@ -42,6 +42,15 @@ body {
   width: 100%;
 }
 
+/* Admin page uses normal page scrolling (the invitation scrolls inside its own container) */
+html.page-scroll,
+html.page-scroll body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+  min-height: 100%;
+}
+
 .serif {
   font-family: var(--font-serif);
 }
