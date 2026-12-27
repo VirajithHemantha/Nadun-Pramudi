@@ -80,14 +80,14 @@ export default function Admin() {
   };
 
   const fieldClass =
-    'w-full p-4 rounded-xl border border-[#C0C0C0] focus:outline-none focus:border-[#4A6A8A] bg-[#F3F6FA] text-[#333333] font-medium transition-colors';
-  const labelClass = 'block text-sm font-bold text-[#3F5A75] uppercase tracking-wider';
+    'w-full p-4 rounded-xl border border-[#C5D8FB] focus:outline-none focus:border-[#0066FF] bg-[#F2F7FF] text-[#333333] font-medium transition-colors';
+  const labelClass = 'block text-sm font-bold text-[#1A4CA3] uppercase tracking-wider';
 
   return (
-    <div className="min-h-[100dvh] bg-[#F3F6FA] p-6 md:p-12 font-sans text-[#2C3E50]">
-      <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-[#4A6A8A]/20">
-        <h1 className="text-4xl text-center font-playball text-[#4A6A8A] mb-2">Wedding Invitation</h1>
-        <h2 className="text-xl text-center font-cinzel text-[#2C3E50] mb-10 tracking-widest font-bold">Link Generator</h2>
+    <div className="min-h-[100dvh] bg-[#F2F7FF] p-4 md:p-12 font-sans text-[#12366F]">
+      <div className="max-w-3xl mx-auto bg-white p-6 md:p-12 rounded-3xl shadow-xl border border-[#0066FF]/20">
+        <h1 className="text-3xl md:text-4xl text-center font-['Playfair_Display'] text-[#0066FF] mb-2">{groomName} &amp; {brideName}</h1>
+        <h2 className="text-xl text-center text-[#12366F] mb-8 tracking-widest font-bold">Invitation Link Generator</h2>
 
         <form onSubmit={generate} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -113,10 +113,10 @@ export default function Admin() {
             </div>
           </div>
 
-          <div className="text-sm text-[#3F5A75]">
+          <div className="text-sm text-[#1A4CA3]">
             Greeting:{' '}
             {liveDisplayName ? (
-              <span className="font-semibold text-[#2C3E50]">Dear {liveDisplayName} ❤️</span>
+              <span className="font-semibold text-[#12366F]">Dear {liveDisplayName} ❤️</span>
             ) : (
               <span className="italic text-gray-400">enter a guest name</span>
             )}
@@ -126,7 +126,7 @@ export default function Admin() {
           <div className="flex flex-col sm:flex-row gap-4 justify-end">
             <button
               type="submit"
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#2C3E50] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#1F2D3A] transition-all shadow-lg"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#12366F] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#0B2550] transition-all shadow-lg"
             >
               <Wand2 className="w-5 h-5" />
               Generate Link
@@ -135,7 +135,7 @@ export default function Admin() {
               type="button"
               onClick={copyLink}
               disabled={!generated}
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#4A6A8A] text-[#4A6A8A] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#4A6A8A] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#4A6A8A]"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-[#0066FF] text-[#0066FF] font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#0066FF] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0066FF]"
             >
               <LinkIcon className="w-5 h-5" />
               Copy Link Only
@@ -144,7 +144,7 @@ export default function Admin() {
               type="button"
               onClick={copyMessage}
               disabled={!generated}
-              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#4A6A8A] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#3A5570] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-2 px-6 py-4 bg-[#0066FF] text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-[#0052CC] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <MessageSquare className="w-5 h-5" />
               Copy Full Message
@@ -153,21 +153,21 @@ export default function Admin() {
         </form>
 
         {generated && (
-          <div className="mt-10 pt-8 border-t border-[#4A6A8A]/20 space-y-6">
+          <div className="mt-10 pt-8 border-t border-[#0066FF]/20 space-y-6">
             <div>
               <h3 className={`${labelClass} mb-3`}>Generated Link</h3>
               <a
                 href={generated.link}
                 target="_blank"
                 rel="noreferrer"
-                className="block break-all bg-[#F3F6FA] p-4 rounded-xl border border-[#C0C0C0] text-[#4A6A8A] font-medium hover:underline"
+                className="block break-all bg-[#F2F7FF] p-4 rounded-xl border border-[#C5D8FB] text-[#0066FF] font-medium hover:underline"
               >
                 {generated.link}
               </a>
             </div>
             <div>
               <h3 className={`${labelClass} mb-3`}>Message Preview</h3>
-              <div className="bg-[#F3F6FA] p-6 rounded-2xl border border-[#C0C0C0] whitespace-pre-wrap break-words text-sm md:text-base text-[#333333] leading-relaxed">
+              <div className="bg-[#F2F7FF] p-6 rounded-2xl border border-[#C5D8FB] whitespace-pre-wrap break-words text-sm md:text-base text-[#333333] leading-relaxed">
                 {generated.message}
               </div>
             </div>
@@ -178,7 +178,7 @@ export default function Admin() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-5 py-3 rounded-full bg-[#2C3E50] text-white text-sm font-semibold shadow-xl"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-5 py-3 rounded-full bg-[#12366F] text-white text-sm font-semibold shadow-xl"
         >
           <Check className="w-4 h-4" />
           {toast}

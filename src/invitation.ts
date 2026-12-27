@@ -1,7 +1,7 @@
 export const INVITATION = {
   couple: {
-    first: "Akila",
-    second: "Maneesha",
+    first: "Nadun",
+    second: "Pramudi",
   },
   parents: {
     first: "Mrs. Muthumali Perera & Mr. Namal Dias",

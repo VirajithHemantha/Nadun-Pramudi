@@ -22,7 +22,12 @@ export function formatDisplayName(prefix: string, name: string): string {
 
 /** Personalized invitation URL: {baseURL}/{displayName}, safely encoded. */
 export function buildGuestLink(baseUrl: string, displayName: string): string {
-  return `${baseUrl.replace(/\/+$/, "")}/${encodeURIComponent(displayName)}`;
+  // Also encode characters that chat apps tend to cut off the end of a link.
+  const path = encodeURIComponent(displayName).replace(
+    /[!'()*]|\.$/g,
+    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+  return `${baseUrl.replace(/\/+$/, "")}/${path}`;
 }
 
 const RESERVED_PATHS = new Set(["admin", "index.html"]);
