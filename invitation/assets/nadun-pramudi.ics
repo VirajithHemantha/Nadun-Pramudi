@@ -7,8 +7,9 @@ BEGIN:VEVENT
 UID:nadun-pramudi-20270120@invitation.local
 DTSTAMP:20261228T000000Z
 DTSTART:20270120T041200Z
+DTEND:20270120T093000Z
 SUMMARY:Nadun & Pramudi - Wedding (Poruwa Ceremony)
 LOCATION:Nimthera Lake Resort\, Wewa Road\, Rajanganaya
-DESCRIPTION:Join Nadun and Pramudi to celebrate their wedding. Poruwa ceremony at 9.42 a.m.
+DESCRIPTION:Join Nadun and Pramudi to celebrate their wedding. Poruwa ceremony at 9.42 a.m. Celebration from 11.00 a.m. to 3.00 p.m.
 END:VEVENT
 END:VCALENDAR
